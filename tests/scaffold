@@ -1,8 +1,9 @@
 set -uo pipefail
 SOURCE=script.janet
 
+# Now assumes you are using from venv
 use() {
- (echo "(import src :as cmd)"; cat) > "$SOURCE"
+ (echo "(import cmd)"; cat) > "$SOURCE"
 }
 
 run() {
@@ -10,10 +11,14 @@ run() {
     echo "must call use before run"
     exit 1
   fi
+  if [[ -z "$JANET_VIRTUAL_ENV" ]]; then
+    echo "must activate a janet-pm env"
+    exit 2
+  fi
   root=$(dirname $TESTDIR)
   # cram doesn't differentiate stderr and stdout, but
   # it's important to test
-  janet -m "$root" "$SOURCE" "$@" 3>&1 1>&2 2>&3 3>&- \
+  janet "$SOURCE" "$@" 3>&1 1>&2 2>&3 3>&- \
     | sed -e 's/^/! /' \
     | sed -E -e "s|$root|\$root|g" #\
     #| sed -E -e 's/on line [0-9]+, column [0-9]+/on line LINE, column COL/g'
