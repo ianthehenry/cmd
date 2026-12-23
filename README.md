@@ -510,6 +510,16 @@ These are not fundamental limitations of this library, but merely unimplemented 
 - There is no good way to re-use common flags across multiple subcommands.
 - There is no auto-generated shell completion file, even though we have sufficient information to create one.
 
+# Hacking
+
+cmd itself is tested using [cram](https://bitheap.org/cram/), so you'll that and bash installed.
+A simple workflow (for posix system):
+1. janet-pm env venv
+1. . venv/bin/activate
+1. janet-pm build
+1. janet-pm install
+1. janet-pm test
+
 # Changelog
 
 ## v1.1.0 - 2023-06-19

@@ -1,0 +1,7 @@
+@{:version "1.1.0"
+  :name "cmd"
+  :description "Command-line argument parser"
+  :author "Ian Henry"
+  :license "MIT"
+  :url "https://github.com/ianthehenry/cmd"
+  :repo "git+https://github.com/ianthehenry/cmd"}

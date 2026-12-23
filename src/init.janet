@@ -1,3 +1,4 @@
+(put root-env :lint-warn :none)
 (use ./util)
 (import ./help)
 (use ./param-parser)
@@ -134,3 +135,5 @@
 (defmacro def [& spec]
   (def spec (parse-specification spec))
   (assignment spec nil ~(,args)))
+
+(put root-env :lint-warn nil)
